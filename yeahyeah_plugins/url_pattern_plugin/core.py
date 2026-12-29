@@ -101,7 +101,8 @@ class URLPatternList(MenuItemList):
     For human readable saving and loading
     """
 
-    item_classes = [WildCardUrlPattern, UrlPattern]
+    # Only the wildcard class accepts the capture_all_keywords option.
+    item_classes = [UrlPattern, WildCardUrlPattern]
 
 
 def open_url(url):

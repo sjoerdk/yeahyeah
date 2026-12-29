@@ -75,7 +75,7 @@ class SerialisableMenuItem(YeahYeahMenuItem):
     def from_dict(cls, dict_in):
         """Create an instance of this object from given dict"""
         name = list(dict_in.keys()).pop()
-        values = dict_in[name]
+        values = dict_in[name].copy()
         help_text = values.pop("text", None)
 
         return cls(name=name, help_text=help_text, **values)
@@ -146,6 +146,7 @@ class MenuItemList(collections.UserList):
             for item_class in cls.item_classes:
                 try:
                     item_list.append(item_class.from_dict(item_as_dict))
+                    break
                 except TypeError:
                     MenuItemLoadError(
                         f"Could not create any object from {item_as_dict}. "

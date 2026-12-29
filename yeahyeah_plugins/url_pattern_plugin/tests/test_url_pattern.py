@@ -61,7 +61,9 @@ def test_persisting(tmpdir):
         help_text="Another test pattern",
     )
     test4 = UrlPattern(name="test4", pattern="https://no_help")
-    test5 = WildCardUrlPattern(name="test5", pattern="https://search{query}")
+    test5 = WildCardUrlPattern(
+        name="test5", pattern="https://search{query}", help_text="Search all words"
+    )
 
     patterns = URLPatternList(items=[test, test2, test3, test4, test5])
 
@@ -75,7 +77,9 @@ def test_persisting(tmpdir):
     assert len(patterns) == len(from_file)
     assert patterns[0].pattern == from_file[0].pattern
     assert patterns[2].pattern == from_file[2].pattern
-    assert type(patterns[4]) == WildCardUrlPattern
+    assert type(from_file[0]) is UrlPattern
+    assert type(from_file[4]) is WildCardUrlPattern
+    assert from_file[4].help_text == "Search all words"
 
 
 def test_load_from_file():
